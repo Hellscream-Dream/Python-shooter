@@ -5,14 +5,18 @@
     "file.lastUsedOpenFilter": "All Files (*)",
     "fileStates": {
         "test_road_tileset.tsx": {
-            "dynamicWrapping": false
+            "dynamicWrapping": false,
+            "scaleInDock": 1,
+            "scaleInEditor": 1
         }
     },
     "last.imagePath": "C:/Users/yuanc/Pictures",
     "openFiles": [
+        "test_road_tileset.tsx"
     ],
     "project": "test.tiled-project",
     "recentFiles": [
+        "test_road_tileset.tsx"
     ],
     "tileset.lastUsedFormat": "tsx",
     "tileset.tileSize": {

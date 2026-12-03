@@ -6,3 +6,7 @@ class Sprites(pygame.sprite.Sprite):
         self.image = surf
         self.image.fill('green')
         self.rect = self.image.get_frect(topleft = pos)
+
+class CollisionSprites(pygame.sprite.Group):
+    def __init__(self):
+        super().__init__()

@@ -4,7 +4,7 @@ from sys import exit
 from random import randint
 
 from groups import AllSprites
-from sprites import Sprites
+from sprites import *
 from player import Player
 
 
@@ -20,12 +20,13 @@ class Game():
 
         # groups
         self.all_sprites = AllSprites()
+        self.collision_sprites = pygame.sprite.Group()
 
         # sprites
-        self.player = Player((500, 300), self.all_sprites)
+        self.player = Player((500, 300), self.all_sprites, self.collision_sprites)
 
         for i in range(6):
-            obj = Sprites(pygame.Surface((randint(40, 60), randint(60, 80))), (randint(0, 1280), randint(0, 720)), self.all_sprites)
+            obj = Sprites(pygame.Surface((randint(40, 60), randint(60, 80))), (randint(0, 1280), randint(0, 720)), (self.all_sprites, self.collision_sprites))
 
                         
                         
