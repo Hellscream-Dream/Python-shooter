@@ -1,9 +1,23 @@
 {
-    "activeFile": "",
+    "activeFile": "C:/Users/yuanc/Documents/Python/Pygame/Vampire_Survivor/data/maps/world.tmx",
     "expandedProjectPaths": [
     ],
     "file.lastUsedOpenFilter": "All Files (*)",
     "fileStates": {
+        "C:/Users/yuanc/Documents/Python/Pygame/Vampire_Survivor/data/maps/world.tmx": {
+            "scale": 0.5,
+            "selectedLayer": 1,
+            "viewCenter": {
+                "x": 1064,
+                "y": 1514
+            }
+        },
+        "C:/Users/yuanc/Documents/Python/Pygame/Vampire_Survivor/data/tilesets/Objects.tsx": {
+            "scaleInDock": 1
+        },
+        "C:/Users/yuanc/Documents/Python/Pygame/Vampire_Survivor/data/tilesets/world_tileset.tsx": {
+            "scaleInDock": 1
+        },
         "test_road_tileset.tsx": {
             "dynamicWrapping": false,
             "scaleInDock": 1,
@@ -12,11 +26,13 @@
     },
     "last.imagePath": "C:/Users/yuanc/Pictures",
     "openFiles": [
-        "test_road_tileset.tsx"
+        "test_road_tileset.tsx",
+        "C:/Users/yuanc/Documents/Python/Pygame/Vampire_Survivor/data/maps/world.tmx"
     ],
     "project": "test.tiled-project",
     "recentFiles": [
-        "test_road_tileset.tsx"
+        "test_road_tileset.tsx",
+        "C:/Users/yuanc/Documents/Python/Pygame/Vampire_Survivor/data/maps/world.tmx"
     ],
     "tileset.lastUsedFormat": "tsx",
     "tileset.tileSize": {

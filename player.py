@@ -6,10 +6,15 @@ class Player(pygame.sprite.Sprite):
         self.image = pygame.Surface((30, 70))
         self.image.fill('blue')
         self.rect = self.image.get_frect(center = pos)
-        self.hitbox = self.rect.inflate(-10, 5)
+        self.hitbox = self.rect.inflate(0, -10)
 
         self.speed = 350
-        self.direction = pygame.Vector2(0,0)
+        self.direction = pygame.Vector2(1,0)
+
+        self.is_dashing = False
+        self.dash_time = 0
+        self.dash_duration = 1000
+        
 
         self.collision_sprites = collision_sprites
 
@@ -19,12 +24,35 @@ class Player(pygame.sprite.Sprite):
         self.direction.y = keys[pygame.K_s] - keys[pygame.K_w]
         self.direction = self.direction.normalize() if self.direction else self.direction
 
-    def move(self, dt):
+        # dash
+        if not self.is_dashing and keys[pygame.K_SPACE]:
+            self.is_dashing = True
+            self.dash()
+
+
+    def move(self, dt):                    
+        self.rect.center = self.hitbox.center
         self.hitbox.x += self.direction.x * self.speed * dt
         self.collision('horizontal')
         self.hitbox.y += self.direction.y * self.speed * dt
         self.collision('vertical')
         self.rect.center = self.hitbox.center
+
+    def dash_timer(self):
+        if self.is_dashing:
+            current_time = pygame.time.get_ticks()
+            if current_time - self.dash_time >= self.dash_duration:
+                self.is_dashing = False
+                self.dash_time = 0
+                print('dash end')
+
+    def dash(self):
+        if self.is_dashing:
+            self.hitbox.center += self.direction * 200
+            self.rect.center = self.hitbox.center
+            
+            if not self.dash_time:
+                self.dash_time = pygame.time.get_ticks()
 
 
     def collision(self, direction):
@@ -41,4 +69,8 @@ class Player(pygame.sprite.Sprite):
     def update(self, dt):
         self.player_input()
         self.move(dt)
+
+        if self.is_dashing:
+            self.dash_timer()
+
         
